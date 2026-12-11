@@ -1,0 +1,16 @@
+// Schema vazio. Adicione os models aqui e rode `npm run db:push` (local) ou faça o deploy (o container aplica `prisma db push` ao subir).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Exemplo:
+// model Item {
+//   id        String   @id @default(cuid())
+//   nome      String
+//   criadoEm  DateTime @default(now())
+// }

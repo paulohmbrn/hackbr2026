@@ -1,0 +1,14 @@
+# DESENVOLVIMENTO LOCAL: só o Postgres. Rode o app com `npm run dev`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hackbrasil
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+      POSTGRES_DB: hackbrasil
+    ports:
+      - "5439:5432"
+    volumes:
+      - hackbrasil_pgdata_dev:/var/lib/postgresql/data
+volumes:
+  hackbrasil_pgdata_dev:
